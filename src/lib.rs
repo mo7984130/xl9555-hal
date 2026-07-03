@@ -1,3 +1,5 @@
+#![no_std]
+
 pub mod access;
 pub mod driver;
 pub mod error;
