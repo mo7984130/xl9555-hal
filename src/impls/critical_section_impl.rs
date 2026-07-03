@@ -1,4 +1,4 @@
-use std::cell::RefCell;
+use core::cell::RefCell;
 
 use critical_section::with;
 use embedded_hal::i2c::I2c;
