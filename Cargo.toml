@@ -1,0 +1,39 @@
+[package]
+name = "xl9555-hal"
+version = "0.1.0"
+edition = "2024"
+
+
+description = "embedded-hal driver for the XL9555 GPIO expander"
+
+license = "MIT OR Apache-2.0"
+
+repository = "https://github.com/mo7984130/xl9555-hal"
+
+homepage = "https://github.com/mo7984130/xl9555-hal"
+
+documentation = "https://docs.rs/xl9555-hal"
+
+readme = "README.md"
+
+keywords = [
+    "embedded",
+    "gpio",
+    "i2c",
+    "embedded-hal",
+    "xl9555",
+]
+
+categories = [
+    "embedded",
+    "hardware-support",
+    "no-std",
+]
+
+[features]
+default = ["critical-section"]
+critical-section = ["dep:critical-section"]
+
+[dependencies]
+critical-section = { version = "1.2.0", optional = true }
+embedded-hal = "1.0.0"
