@@ -1,6 +1,9 @@
 use embedded_hal::digital::PinState;
 
-use crate::types::{Direction, PinId};
+use crate::{
+    pin::Pin,
+    types::{Direction, PinId},
+};
 
 pub trait DriverAccess {
     type Error: embedded_hal::digital::Error;
@@ -29,5 +32,12 @@ pub trait DriverAccess {
     fn toggle(&self, pin: PinId) -> Result<(), Self::Error> {
         let level = self.get_level(pin)?;
         self.set_level(pin, !level)
+    }
+
+    fn pin(&self, pin: PinId) -> Pin<'_, Self>
+    where
+        Self: Sized,
+    {
+        Pin { access: self, pin }
     }
 }

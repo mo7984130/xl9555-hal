@@ -1,56 +1,33 @@
-use embedded_hal::digital::{ErrorType, InputPin, OutputPin, PinState, StatefulOutputPin};
+use embedded_hal::digital::PinState;
 
-use crate::{access::DriverAccess, types::PinId};
+use crate::{access::DriverAccess, input::Input, output::Output, types::PinId};
 
 pub struct Pin<'a, A: DriverAccess> {
-    access: &'a A,
-    pin: PinId,
+    pub(crate) access: &'a A,
+    pub(crate) pin: PinId,
 }
 
 impl<'a, A: DriverAccess> Pin<'a, A> {
     pub fn new(access: &'a A, pin: PinId) -> Self {
         Self { access, pin }
     }
-}
 
-impl<'a, A: DriverAccess> ErrorType for Pin<'a, A> {
-    type Error = A::Error;
-}
-
-impl<'a, A: DriverAccess> InputPin for Pin<'a, A> {
-    fn is_high(&mut self) -> Result<bool, Self::Error> {
-        Ok(self.access.get_level(self.pin)? == PinState::High)
+    pub fn into_input(self) -> Result<Input<'a, A>, A::Error> {
+        self.access
+            .set_direction(self.pin, crate::types::Direction::Input)?;
+        Ok(Input {
+            access: self.access,
+            pin: self.pin,
+        })
     }
 
-    fn is_low(&mut self) -> Result<bool, Self::Error> {
-        Ok(self.access.get_level(self.pin)? == PinState::Low)
-    }
-}
-
-impl<'a, A: DriverAccess> OutputPin for Pin<'a, A> {
-    fn set_low(&mut self) -> Result<(), Self::Error> {
-        self.access.set_low(self.pin)
-    }
-
-    fn set_high(&mut self) -> Result<(), Self::Error> {
-        self.access.set_high(self.pin)
-    }
-}
-
-impl<'a, A: DriverAccess> StatefulOutputPin for Pin<'a, A> {
-    fn is_set_high(&mut self) -> Result<bool, Self::Error> {
-        let ret = match self.access.get_set_level(self.pin)? {
-            PinState::High => true,
-            PinState::Low => false,
-        };
-        Ok(ret)
-    }
-
-    fn is_set_low(&mut self) -> Result<bool, Self::Error> {
-        let ret = match self.access.get_set_level(self.pin)? {
-            PinState::High => false,
-            PinState::Low => true,
-        };
-        Ok(ret)
+    pub fn into_output(self, level: PinState) -> Result<Output<'a, A>, A::Error> {
+        self.access
+            .set_direction(self.pin, crate::types::Direction::Output)?;
+        self.access.set_level(self.pin, level)?;
+        Ok(Output {
+            access: self.access,
+            pin: self.pin,
+        })
     }
 }

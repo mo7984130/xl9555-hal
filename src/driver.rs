@@ -22,11 +22,10 @@ pub struct Xl9555<I2c: embedded_hal::i2c::I2c> {
 
 impl<I2c: embedded_hal::i2c::I2c> Xl9555<I2c> {
     pub fn new(i2c: I2c, a3: bool, a2: bool, a1: bool) -> Result<Self, I2c::Error> {
-        let address_u8 = 0b0100_0000 | ((a3 as u8) << 4) | ((a2 as u8) << 2) | ((a1 as u8) << 1);
-
+        let address = 0x20 | ((a3 as u8) << 3) | ((a2 as u8) << 2) | ((a1 as u8) << 1);
         let mut this = Self {
             i2c,
-            address: SevenBitAddress::from(address_u8),
+            address,
             output_vals: [0; 2],
             direction_vals: [0; 2],
         };
