@@ -1,13 +1,13 @@
 use embedded_hal::digital::PinState;
 
-use crate::{access::DriverAccess, input::Input, output::Output, types::PinId};
+use crate::{access::DriverHandler, input::Input, output::Output, types::PinId};
 
-pub struct Pin<'a, A: DriverAccess> {
+pub(crate) struct Pin<'a, A: DriverHandler> {
     pub(crate) access: &'a A,
     pub(crate) pin: PinId,
 }
 
-impl<'a, A: DriverAccess> Pin<'a, A> {
+impl<'a, A: DriverHandler> Pin<'a, A> {
     pub fn new(access: &'a A, pin: PinId) -> Self {
         Self { access, pin }
     }

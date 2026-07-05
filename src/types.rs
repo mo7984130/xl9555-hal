@@ -30,6 +30,41 @@ pub enum Direction {
     Input,
 }
 
+#[derive(Clone, Copy, PartialEq, Debug)]
+#[repr(u8)]
+pub enum WaitMode {
+    None = 0,
+    Falling = 1,
+    Rising = 2,
+    Low = 3,
+    High = 4,
+    AnyEdge = 5,
+}
+
+impl From<u8> for PinId {
+    fn from(value: u8) -> Self {
+        match value {
+            0 => PinId::P0,
+            1 => PinId::P1,
+            2 => PinId::P2,
+            3 => PinId::P3,
+            4 => PinId::P4,
+            5 => PinId::P5,
+            6 => PinId::P6,
+            7 => PinId::P7,
+            8 => PinId::P8,
+            9 => PinId::P9,
+            10 => PinId::P10,
+            11 => PinId::P11,
+            12 => PinId::P12,
+            13 => PinId::P13,
+            14 => PinId::P14,
+            15 => PinId::P15,
+            _ => panic!("Invalid PinId value: {}. Must be between 0 and 15.", value),
+        }
+    }
+}
+
 impl PinId {
     pub(crate) fn port(self) -> Port {
         if (self as u8) < 8 {

@@ -1,17 +1,17 @@
 use embedded_hal::digital::{ErrorType, OutputPin, PinState, StatefulOutputPin};
 
-use crate::{access::DriverAccess, types::PinId};
+use crate::{access::DriverHandler, types::PinId};
 
-pub struct Output<'a, A: DriverAccess> {
+pub struct Output<'a, A: DriverHandler> {
     pub(crate) access: &'a A,
     pub(crate) pin: PinId,
 }
 
-impl<'a, A: DriverAccess> ErrorType for Output<'a, A> {
+impl<'a, A: DriverHandler> ErrorType for Output<'a, A> {
     type Error = A::Error;
 }
 
-impl<'a, A: DriverAccess> OutputPin for Output<'a, A> {
+impl<'a, A: DriverHandler> OutputPin for Output<'a, A> {
     fn set_low(&mut self) -> Result<(), Self::Error> {
         self.access.set_low(self.pin)
     }
@@ -21,7 +21,7 @@ impl<'a, A: DriverAccess> OutputPin for Output<'a, A> {
     }
 }
 
-impl<'a, A: DriverAccess> StatefulOutputPin for Output<'a, A> {
+impl<'a, A: DriverHandler> StatefulOutputPin for Output<'a, A> {
     fn is_set_high(&mut self) -> Result<bool, Self::Error> {
         Ok(self.access.get_set_level(self.pin)? == PinState::High)
     }
@@ -31,7 +31,7 @@ impl<'a, A: DriverAccess> StatefulOutputPin for Output<'a, A> {
     }
 }
 
-impl<'a, A: DriverAccess> Output<'a, A> {
+impl<'a, A: DriverHandler> Output<'a, A> {
     pub fn set_low(&mut self) -> Result<(), A::Error> {
         <Self as OutputPin>::set_low(self)
     }

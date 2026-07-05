@@ -1,2 +1,4 @@
 #[cfg(feature = "critical-section")]
-pub mod critical_section_impl;
+mod critical_section_impl;
+#[cfg(feature = "critical-section")]
+pub use critical_section_impl::Xl9555Shared;

@@ -1,6 +1,6 @@
 [package]
 name = "xl9555-hal"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 
 
@@ -33,7 +33,12 @@ categories = [
 [features]
 default = ["critical-section"]
 critical-section = ["dep:critical-section"]
+async = ["dep:embassy-sync", "dep:embassy-time", "dep:embedded-hal-async"]
 
 [dependencies]
 critical-section = { version = "1.2.0", optional = true }
+defmt = "1.1.1"
+embassy-sync = { version = "0.8.0", optional = true }
+embassy-time = { version = "0.5.1", optional = true }
 embedded-hal = "1.0.0"
+embedded-hal-async = { version = "1.0.0", optional = true }
