@@ -1,3 +1,4 @@
+#[cfg(feature = "async")]
 use core::sync::atomic::AtomicU8;
 
 #[cfg(feature = "async")]
