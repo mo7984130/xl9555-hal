@@ -1,5 +1,6 @@
 use core::sync::atomic::AtomicU8;
 
+#[cfg(feature = "async")]
 use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, signal::Signal};
 use embedded_hal::{
     digital::PinState,
@@ -22,10 +23,12 @@ pub(crate) struct Xl9555<I2c: embedded_hal::i2c::I2c> {
     direction_cache: [u8; 2],
 }
 
+#[cfg(feature = "async")]
 pub struct PinSignal {
     pub(crate) signal: Signal<CriticalSectionRawMutex, ()>,
     pub(crate) wait_mode: AtomicU8,
 }
+#[cfg(feature = "async")]
 impl PinSignal {
     pub(crate) const fn new() -> Self {
         Self {

@@ -1,4 +1,6 @@
 use embedded_hal::digital::{ErrorType, InputPin, PinState};
+
+#[cfg(feature = "async")]
 use embedded_hal_async::digital::Wait;
 
 use crate::{access::DriverHandler, types::PinId};
@@ -32,6 +34,7 @@ impl<'a, A: DriverHandler> Input<'a, A> {
     }
 }
 
+#[cfg(feature = "async")]
 impl<'a, A: DriverHandler> Wait for Input<'a, A> {
     async fn wait_for_high(&mut self) -> Result<(), Self::Error> {
         let signal = self
